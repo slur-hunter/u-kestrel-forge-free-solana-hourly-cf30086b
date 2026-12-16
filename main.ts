@@ -1,7 +1,11 @@
 
-// Three-tier washout (fast/core/mid+shallow fill) + dual sleeves (momentum + breakout/pullback):
-// dislocation tiers, RSI-gated, dislocation-ranked funding, dip-scaled
-// exits, sleeve fill-ins when seats idle, cash when cold.
+// Three-tier washout (fast 7-bar / core 44-bar / mid 36-bar + shallow)
+// + idle momentum sleeve: dislocation tiers, RSI-gated,
+// dislocation-ranked funding, dip-scaled exits, cash when cold.
+// v4 (16 Dec 2026): mid tier is the measured driver (ablation sim
+// dev 1240.7 -> 1203.9 and warm median 344.9 -> 53.0 without it);
+// per-symbol, second-sleeve, fill-in and regime-trail variants were
+// tested and rejected on numbers, so their params stay off.
 // Causal: signals use closes up to the current bar only; fills next open.
 import { runBars, type BarsState, type OrderInput } from './vendor/makefun-bars.ts';
 const P = {"lb_fast": 7, "fast_min": 0.07, "fast_max": 0.2, "lb_core": 44, "core_min": 0.0577, "core_max": 0.3, "seats": 7, "weight": 0.25, "tp_k": 0.8868, "tp_min": 0.0255, "tp_max": 0.134, "stop": -0.1, "max_hold": 24, "trail_arm": 0.0275, "trail_pull": 0.049, "cooldown": 6, "addon": 1, "addon_w": 0.5, "addon_extra": 0.02, "confirm": -9, "rsi_max": 45, "shallow": 0.0367, "shallow_tp": 0.0325, "shallow_rsi": 45, "shallow_score": 0.5, "adaptive": 0, "vol_adaptive": 0, "vol_lb": 24, "vol_max": 9, "vol_min": 0, "crash": 0, "crash_lb": 24, "exit_sma": 0, "delay": 0, "depth_k": 0, "partial_frac": 0, "partial_at": 0.6, "sleeve": 1, "sleeve_lb": 20, "sleeve_min": 0.0258, "sleeve_weight": 0.25, "sleeve_tp": 0.0571, "sleeve_trail_arm": 0.03, "sleeve_trail_pull": 0.0261, "sleeve_hold": 10, "sleeve_stop": -0.04, "sleeve_max": 1, "sleeve_rsi_max": 80, "sleeve_regime": -9, "sleeve_sma": 0, "probe": 1, "rsi_exit": 101, "swap_mult": 0, "swap_min_hold": 6, "volscale": 0, "basket": 0, "sleeve_mode": "mom", "regime_trail": 0, "regime_hi": 0.0231, "fill_min": 0, "fill_tp": 0.0407, "sym_rsi": {}, "sym_w": {}, "sym_fast": {}, "sym_core": {}, "mid_lb": 36, "mid_min": 0.0645, "mid_tp": 0.0497, "mid_rsi": 50, "mid_score": 0.6383, "sleeve2": 0, "sleeve2_mode": "pullback", "sleeve2_lb": 12, "sleeve2_min": 0.0267, "sleeve2_tp": 0.0943, "sleeve2_max": 1, "sleeve2_hold": 24, "sleeve2_weight": 0.25};
@@ -128,6 +132,8 @@ function buys(state,want){
  }
  return orders;
 }
+// Entry point: one causal decision per hourly batch; rotation buys
+// decided alongside sells are sent on the next batch (fills at open).
 await runBars({onBatch(state,batch){
  if(firstSeq===null)firstSeq=batch.seq;
  for(const {symbol} of state.hello.symbols){const c=history.get(symbol)??[];const cl=state.close(symbol);c.push(cl===null?(c[c.length-1]??0):Number(cl));history.set(symbol,c);}

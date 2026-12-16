@@ -19,8 +19,8 @@ weight cap), 6-bar cooldown:
   7.00%-20% over 7 bars. **Mid tier (new in v4):** down 6.45%-25%
   over 36 bars, RSI <= 50, +4.97% take-profit. **Shallow tier:**
   3.67%-12% 7-bar drop, half score, +3.25% take-profit.
-- Candidates ranked by volatility-adjusted dislocation, RSI <= 45
-  (shallow <= 40). Exits: dip-scaled take-profit (0.89x entry drop,
+- Candidates ranked by volatility-adjusted dislocation, RSI <= 45.
+  Exits: dip-scaled take-profit (0.89x entry drop,
   clamped 2.55%-13.40%), wide trailing pullback 4.90% after +2.75%,
   -10% stop, or 24 bars held. Addon scale-in on deeper dislocation.
 - **Idle sleeve:** when a seat is free, the strongest 20-bar momentum
