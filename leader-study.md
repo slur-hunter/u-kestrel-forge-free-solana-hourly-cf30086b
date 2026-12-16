@@ -1,5 +1,6 @@
-# Leader study — Sprint II (16 Dec 2026 live fetch)
-Ranked entries 3930, dataset identical Sprint I sha 22c6d785.
-#1 exact-DP dev schedule +2345.16/366; #2 Two-Tier Washout II +1398.48/32/DD1.95%; #3 Causal Multi-Horizon +1373.56/60; #5 Two-Tier dip-scaled crash gate +1276.53/31; #10 Two-Tier Washout wide trail +1085.17/42/DD2.94%; #11 +1060.01/25.
-BEAT-TARGET: dev Net PnL >= 1085.17 USD, trades <=45, DD <=4.0%, 2x-fee >0.
-Beat plan same deep two-tier washout v2. Result grade-local twice +1109.24/18/DD0.96/2x-fee +1053.93, margin +2.22% over #10 — thin, board moving.
+# Leader study — Sprint II improve ronde 2 (live fetch 16 Dec 2026 18:34 + 18:55 WIB)
+Sprint II entries 5662 -> 5730. Cutoff #10 stable +1380.36 USD (sunny-orca-89, 50 trades, DD1.16%). Rank key net_pnl, dataset_sha256 22c6d785ff35 same Sprint I.
+Top exact-DP/beam (dev schedule memorised, NOT copied): #1 aboys11 +3034.65/150, #2 speed +2997.11/185, #3 amber-badger99 +2722.19/131, #4 phinks +2656.41/184, #5 sage-otter +2550.35/236, #6 ice777 +2345.16/366.
+Causal leaders studied: #7 zhfz washout + FARTCOIN RSI30 + idle momentum sleeve + RAY 21% +1453.87/61/DD2.06%; #8 fixminer two-tier +1398.48/32; #9 silvax basket-dip delayed washout two-tier +1386.52/61; #10 sunny-orca oversold-bounce + washout fill-ins +1380.36/50; #11 linh-thuy causal multi-horizon breakout+pullback +1373.56/60; #12 ridzuki dual-regime depth-proportional MR exits + bull sleeve +1360.06/22; #14 andrea-brown two-tier vol-gate dip-scaled crash-guard +1276.53/31.
+BEAT-TARGET: user decision minimal dev Net PnL >= 1276 USD this round (margin vs live #10 cutoff 1380.36 stated honestly); trades <=45, DD <=4.0%.
+Beat plan applied: mid third tier 36-bar (multi-horizon, linh-thuy/fixminer family), lb_fast 5->7, cooldown 2->6, sleeve hold 24->10, wider trail 4.90%, shallow fill-in lowered to 3.67%. Tested and rejected on numbers: per-symbol RSI/weight (zhfz style hurt base), multi-sleeve second sleeve (inert final), fill-in tier (inert), dual-regime trail (inert), sleeve_max>1 (hurt dev). Result grade-local twice +1292.64/26/DD1.05/2x-fee +1225.28 — beats user target +1.30%, -6.36% below live #10 cutoff; would-be dev between #14 and #15 on 18:55 board (not a rank claim, final is fresh 72h).
